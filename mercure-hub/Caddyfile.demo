@@ -1,0 +1,13 @@
+{
+    auto_https off
+}
+
+:3002 {
+    mercure {
+        protocol_version_compatibility 8
+        publisher_jwt !ChangeThisMercureHubJWTSecretKey!
+        subscriber_jwt !ChangeThisMercureHubJWTSecretKey!
+        cors_origins http://localhost:65133
+        anonymous
+    }
+}

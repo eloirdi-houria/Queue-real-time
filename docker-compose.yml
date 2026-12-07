@@ -1,0 +1,13 @@
+services:
+  mercure:
+    image: dunglas/mercure:v0.16
+    restart: unless-stopped
+    environment:
+      SERVER_NAME: ':80'
+      MERCURE_PUBLISHER_JWT_KEY: 'demo_secret_jwt_key_for_github_portfolio_2026'
+      MERCURE_SUBSCRIBER_JWT_KEY: 'demo_secret_jwt_key_for_github_portfolio_2026'
+      MERCURE_EXTRA_DIRECTIVES: |
+        cors_origins http://localhost:65133
+        anonymous
+    ports:
+      - "8100:80"

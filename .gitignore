@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build & Cache
+dist/
+.angular/
+var/
+*.db
+*.sqlite
+
+# Environment & IDE
+.env
+.env.local
+.vscode/
+.idea/
+.DS_Store

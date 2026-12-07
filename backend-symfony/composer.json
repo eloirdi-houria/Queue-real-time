@@ -1,0 +1,39 @@
+{
+  "name": "demo/queue-backend-symfony",
+  "type": "project",
+  "license": "MIT",
+  "description": "API REST de gestion de file d'attente (Projet Démo)",
+  "require": {
+    "php": ">=8.2",
+    "ext-ctype": "*",
+    "ext-iconv": "*",
+    "doctrine/doctrine-bundle": "^2.13",
+    "doctrine/orm": "^3.3",
+    "nelmio/cors-bundle": "^2.6",
+    "symfony/console": "7.2.*",
+    "symfony/dotenv": "7.2.*",
+    "symfony/flex": "^2",
+    "symfony/framework-bundle": "7.2.*",
+    "symfony/http-client": "7.2.*",
+    "symfony/runtime": "7.2.*",
+    "symfony/yaml": "7.2.*",
+    "symfony/mercure-bundle": "^0.4.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "symfony/flex": true,
+      "symfony/runtime": true
+    }
+  },
+  "scripts": {
+    "auto-scripts": {
+      "cache:clear": "symfony-cmd",
+      "assets:install %PUBLIC_DIR%": "symfony-cmd"
+    }
+  }
+}

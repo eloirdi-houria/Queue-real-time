@@ -1,0 +1,273 @@
+<div class="borne-wrapper min-vh-100 d-flex flex-column justify-content-between py-4 px-3">
+  <!-- En tete -->
+  <header class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center bg-white rounded-4 shadow-sm px-4 py-3 border">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-icon bg-primary text-white rounded-3 d-flex align-items-center justify-content-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="h5 fw-bold mb-0 text-dark">Espace Accueil &amp; Orientation</h1>
+          <small class="text-muted">Enregistrement rapide sans rendez-vous</small>
+        </div>
+      </div>
+
+      <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">
+        <span class="status-dot bg-success me-2"></span>Borne en service
+      </span>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="container my-auto py-4">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-9 col-lg-6">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+          <div class="card-body p-4 p-md-5 text-center">
+            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3 fw-semibold">
+              File d'attente intelligente
+            </span>
+            <h2 class="display-6 fw-bold text-dark mb-2">Bienvenue</h2>
+            <p class="text-muted mb-4">
+              Appuyez sur le bouton ci-dessous pour sélectionner le motif de votre visite et obtenir votre ticket.
+            </p>
+
+            <!-- Etapes rapides -->
+            <div class="row g-2 text-start mb-4">
+              <div class="col-4">
+                <div class="p-2 p-sm-3 rounded-3 bg-light border h-100">
+                  <span class="badge bg-primary rounded-circle mb-1">1</span>
+                  <div class="small fw-semibold text-dark">Motif</div>
+                  <div class="text-muted" style="font-size: 0.75rem;">Consultation / Contrôle</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="p-2 p-sm-3 rounded-3 bg-light border h-100">
+                  <span class="badge bg-primary rounded-circle mb-1">2</span>
+                  <div class="small fw-semibold text-dark">Règlement</div>
+                  <div class="text-muted" style="font-size: 0.75rem;">TPE ou Caisse</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="p-2 p-sm-3 rounded-3 bg-light border h-100">
+                  <span class="badge bg-primary rounded-circle mb-1">3</span>
+                  <div class="small fw-semibold text-dark">Ticket</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bouton d'action principal -->
+            <button
+              type="button"
+              (click)="openVisitTypeModal()"
+              [disabled]="isLoading()"
+              class="btn btn-lg w-100 py-3 rounded-3 fw-bold fs-5 shadow-sm d-flex align-items-center justify-content-center gap-2 btn-kiosk" style="background-color: #0B5ED7 ; color:white">
+              @if (isLoading()) {
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span>Création du ticket en cours...</span>
+              } @else {
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M0 4.5A1.5 1.5 0 0 1 1.5 3h13A1.5 1.5 0 0 1 16 4.5V6a.5.5 0 0 1-.5.5 1.5 1.5 0 0 0 0 3 .5.5 0 0 1 .5.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5V10a.5.5 0 0 1 .5-.5 1.5 1.5 0 1 0 0-3A.5.5 0 0 1 0 6z"/>
+                </svg>
+                <span>Prendre un ticket</span>
+              }
+            </button>
+
+            @if (errorMessage()) {
+              <div class="alert alert-danger text-start rounded-3 mt-4 mb-0" role="alert">
+                {{ errorMessage() }}
+              </div>
+            }
+
+            <!-- Recu du ticket genere -->
+            @if (lastTicket(); as ticket) {
+              <div class="ticket-receipt mt-4 p-4 rounded-4 bg-light position-relative animate-slide-up">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 mb-2">
+                  {{ ticket.visitType }} • Règlement à la caisse
+                </span>
+                <div class="text-uppercase text-muted fw-semibold small tracking-wide">
+                  Votre numéro de passage
+                </div>
+                <div class="display-3 fw-bolder  my-1">
+                  {{ ticket.ticketNumber }}
+                </div>
+                <div class="fw-medium text-dark mb-2">{{ ticket.patientLabel }}</div>
+
+                <div class="d-flex justify-content-center gap-3 text-muted small border-top pt-3 mt-3">
+                  <span>Heure : <strong>{{ ticket.createdAt }}</strong></span>
+                  <span>•</span>
+                  <span>Statut : <span class="badge bg-info-subtle text-info-emphasis">En attente</span></span>
+                </div>
+
+                @if (printerFallback()) {
+                  <div class="alert alert-warning text-start rounded-3 mt-3 mb-0 py-2 px-3 small" role="alert">
+                    <strong>Imprimante indisponible :</strong> veuillez prendre votre numéro en photo avant de patienter.
+                  </div>
+                } @else {
+               
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+@if (modalStep() === 'VISIT_TYPE') {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header border-bottom-0 px-4 pt-4 pb-2">
+          <div>
+            <span class="badge bg-primary-subtle text-primary rounded-pill mb-1">Étape 1 sur 2</span>
+            <h3 class="modal-title h4 fw-bold text-dark">Veuillez sélectionner votre motif</h3>
+          </div>
+          <button type="button" class="btn-close" aria-label="Fermer" (click)="closeModal()"></button>
+        </div>
+
+        <div class="modal-body px-4 py-4">
+          <p class="text-muted mb-4">Sélectionnez le type de prise en charge souhaité :</p>
+
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <button
+                type="button"
+                (click)="selectVisitType('Consultation')"
+                class="btn btn-outline-primary w-100 h-100 p-4 rounded-4 text-start choice-card border-2">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="choice-icon bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+                    </svg>
+                  </span>
+                  <span class="fw-bold">→</span>
+                </div>
+                <div class="h5 fw-bold mb-1">Consultation générale</div>
+                <div class="small opacity-75">Nouvelle consultation ou premier examen</div>
+              </button>
+            </div>
+
+            <div class="col-12 col-sm-6">
+              <button
+                type="button"
+                (click)="selectVisitType('Contrôle')"
+                class="btn btn-outline-primary w-100 h-100 p-4 rounded-4 text-start choice-card border-2">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="choice-icon bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0"/>
+                      <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/>
+                      <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5z"/>
+                    </svg>
+                  </span>
+                  <span class="fw-bold">→</span>
+                </div>
+                <div class="h5 fw-bold mb-1">Contrôle</div>
+                <div class="small opacity-75">Suivi médical ou vérification de résultats</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
+          <button type="button" class="btn btn-light rounded-3 px-4" (click)="closeModal()">Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show"></div>
+}
+
+
+@if (modalStep() === 'PAYMENT') {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header border-bottom-0 px-4 pt-4 pb-2">
+          <div>
+            <span class="badge bg-primary-subtle text-primary rounded-pill mb-1">
+              Étape 2 sur 2 • {{ selectedVisitType() }}
+            </span>
+            <h3 class="modal-title h4 fw-bold text-dark">Choisissez votre mode de paiement</h3>
+          </div>
+          <button type="button" class="btn-close" aria-label="Fermer" (click)="closeModal()"></button>
+        </div>
+
+        <div class="modal-body px-4 py-4">
+          <!-- Message d'erreur si l'utilisateur clique sur TPE -->
+          @if (tpeError()) {
+            <div class="alert alert-danger d-flex align-items-start rounded-3 mb-4 border-2" role="alert">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="flex-shrink-0 me-3 mt-1" viewBox="0 0 16 16">
+                <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+              </svg>
+              <div>
+                <div class="fw-bold">Erreur périphérique TPE : terminal indisponible</div>
+                <div class="small mt-1">
+                  Le lecteur de carte bancaire n'est pas connecté ou est temporairement indisponible. Veuillez sélectionner <strong>Payer à la caisse</strong>.
+                </div>
+              </div>
+            </div>
+          }
+
+          <div class="row g-3">
+            <!-- Option TPE -->
+            <div class="col-12 col-sm-6">
+              <button
+                type="button"
+                (click)="chooseTpe()"
+                class="btn btn-outline-secondary w-100 h-100 p-4 rounded-4 text-start choice-card border-2">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="choice-icon bg-secondary text-white rounded-3 d-inline-flex align-items-center justify-content-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v1h14V4a1 1 0 0 0-1-1zm13 4H1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"/>
+                      <path d="M2 10a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/>
+                    </svg>
+                  </span>
+                  <span class="badge bg-light text-muted border">Carte bancaire</span>
+                </div>
+                <div class="h5 fw-bold mb-1">Payer par carte bancaire</div>
+                <div class="small opacity-75">Règlement immédiat sur le terminal de la borne</div>
+              </button>
+            </div>
+
+            <!-- Option Payer à la caisse -->
+            <div class="col-12 col-sm-6">
+              <button
+                type="button"
+                (click)="selectChoiPay()"
+                class="btn btn-outline-success w-100 h-100 p-4 rounded-4 text-start choice-card border-2">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="choice-icon bg-success text-white rounded-3 d-inline-flex align-items-center justify-content-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M1 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1zm7 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/>
+                      <path d="M0 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm3 0a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h10a2 2 0 0 1 2-2V7a2 2 0 0 1-2-2z"/>
+                    </svg>
+                  </span>
+                  <span class="badge bg-success-subtle text-success">Guichet</span>
+                </div>
+                <div class="h5 fw-bold mb-1">Payer à la caisse</div>
+                <div class="small opacity-75">Imprimer le ticket et régler directement au guichet</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer justify-content-between border-top-0 px-4 pb-4 pt-0">
+          <button type="button" class="btn btn-light rounded-3 px-4" (click)="openVisitTypeModal()">
+            ← Retour
+          </button>
+          <button type="button" class="btn btn-link text-muted text-decoration-none" (click)="closeModal()">
+            Annuler
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show"></div>
+}

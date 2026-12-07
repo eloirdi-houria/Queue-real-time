@@ -1,0 +1,62 @@
+.borne-wrapper {
+  background: radial-gradient(circle at top right, #e0ecff 0%, #f4f7fb 45%, #eef2f7 100%);
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.btn-kiosk {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 0.75rem 1.5rem rgba(13, 110, 253, 0.25) !important;
+  }
+}
+
+.choice-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.75rem 1.25rem rgba(15, 23, 42, 0.1);
+  }
+}
+
+.choice-icon {
+  width: 46px;
+  height: 46px;
+}
+
+.ticket-receipt {
+  border: 2px dashed #93c5fd;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.tracking-wide {
+  letter-spacing: 0.08em;
+}
+
+.animate-slide-up {
+  animation: slideUpFade 0.3s ease-out forwards;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
