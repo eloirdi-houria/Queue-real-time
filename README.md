@@ -33,10 +33,13 @@ Application de démonstration pour la gestion de file d'attente en temps réel, 
 
 *- *"## Démonstration"__
 *- *"### Screenshots"__
+
 *- *"Borne"__
-![Borne] 
+![Borne](screenshots/borne.png)
+
 *- *"TV"__
-![TV] 
+![TV](screenshots/tv.png)
+
 *- *"### Vidéo"__
  [Voir la démonstration vidéo](https://github.com/eloirdi-houria/Queue-real-time/releases/download/v1.0.0/Queue.real.time.demo.video.mp4)
 ## Installation et démarrage en local
