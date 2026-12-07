@@ -1,6 +1,8 @@
+## Auteur - Houria El Oirdi - Développeuse Symfony, Angular, node.js
+
 # Borne + Écran TV — Application de File d'Attente en Temps Réel
 
-Application de démonstration open-source permettant de gérer l'accueil et le passage des visiteurs en temps réel : une **borne d'accueil** (`Borne`) génère les tickets et un **écran salle d'attente** (`TV`) affiche les tickets en direct sur **3 colonnes** (**En attente**, **En cours d'appel**, **Terminés**).
+Application de démonstration pour la gestion de file d'attente en temps réel, développée pour un hôpital, avec Borne : une **borne d'accueil** (`Borne`) génère les tickets et un **écran salle d'attente** (`TV`) affiche les tickets en direct sur **3 colonnes** (**En attente**, **En cours d'appel**, **Terminés**).
 
 ---
 
@@ -29,6 +31,14 @@ Application de démonstration open-source permettant de gérer l'accueil et le p
 
 ---
 
+*- *"## Démonstration"__
+*- *"### Screenshots"__
+*- *"Borne"__
+![Borne] 
+*- *"TV"__
+![TV] 
+*- *"### Vidéo"__
+ [Voir la démonstration vidéo](https://github.com/eloirdi-houria/Queue-real-time/releases/download/v1.0.0/Queue.real.time.demo.video.mp4)
 ## Installation et démarrage en local
 
 ### 1. Backend Symfony (WSL2)
@@ -111,9 +121,5 @@ npm install
 php bin/console dbal:run-sql "DELETE FROM ticket; DELETE FROM sqlite_sequence WHERE name='ticket';"
 
 ```
-
-```
-
-Est-ce que tu veux ajouter une petite section **« Problèmes fréquents (WSL2 / Pare-feu) »** à la fin, ou tu préfères garder le `README.md` court et direct comme ça ?
 
 ```
